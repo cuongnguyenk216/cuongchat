@@ -126,7 +126,7 @@ document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>sendMessage(
 if(localStorage.getItem('cuongchat_theme')==='light')document.documentElement.classList.add('light');
 if(chats.length){current=chats[0]}else{current={id:Date.now(),title:'Cuộc trò chuyện mới',messages:[]};chats=[current];save()}renderChat();
 
-<script>
+
 const $ = s => document.querySelector(s);
 
 let chats = JSON.parse(localStorage.getItem('cuongchat_chats') || '[]');
