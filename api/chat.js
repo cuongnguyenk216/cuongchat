@@ -1,4 +1,4 @@
-api/chat.jsconst SYSTEM_PROMPT = "Bạn là CUONGCHAT, trợ lý AI thân thiện. Luôn trả lời bằng tiếng Việt trừ khi người dùng yêu cầu ngôn ngữ khác.";
+api/chat.js
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
