@@ -113,17 +113,8 @@ function newChat(){current={id:Date.now(),title:'Cuộc trò chuyện mới',mes
 function renderHistory(){const box=$('#history');box.innerHTML='';chats.forEach(c=>{const b=document.createElement('button');b.textContent=c.title;b.className=current&&current.id===c.id?'active':'';b.onclick=()=>{current=c;renderChat();$('#sidebar').classList.remove('open')};box.append(b)})}
 function addMessage(role,content){const wrap=document.createElement('div');wrap.className='message '+role;const av=document.createElement('div');av.className='avatar';av.textContent=role==='user'?'B':'✦';const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=content;wrap.append(av,bubble);$('#messages').append(wrap);$('#chat').scrollTop=$('#chat').scrollHeight;return bubble}
 function renderChat(){$('#messages').innerHTML='';$('#welcome').style.display=current&&current.messages.length?'none':'block';if(current)current.messages.forEach(m=>addMessage(m.role,m.content));renderHistory()}
-function setBusy(v){busy=v;$('#send').disabled=v||!$('#input').value.trim();$('#input').disabled=v}
-async function sendMessage(text){if(busy||!text.trim())return;if(!current)newChat();const content=text.trim();current.messages.push({role:'user',content});if(current.messages.length===1)current.title=content.slice(0,34);$('#welcome').style.display='none';addMessage('user',content);$('#input').value='';$('#input').style.height='auto';save();setBusy(true);const bubble=addMessage('assistant','CUONGCHAT đang suy nghĩ…');bubble.classList.add('typing');
-try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:current.messages})});const raw = await r.text();
-let data;
-try {
-  data = JSON.parse(raw);
-} catch {
-  throw new Error("Vercel trả về dữ liệu không hợp lệ: " + raw.slice(0, 200));
-}
-catch(e){bubble.classList.remove('typing');bubble.classList.add('error');bubble.textContent='⚠️ '+e.message+'\\n\\nNếu bạn đang chạy bản demo, hãy cấu hình API trong file .env theo README.'}
-finally{setBusy(false);$('#input').focus()}}
+function setBusy(v){busy=v;$('#send').disabled=v||!$('#input').value.trim();$('#input').disa
+$('#form').addEventListener                    
 $('#form').addEventListener('submit',e=>{e.preventDefault();sendMessage($('#input').value)});
 $('#input').addEventListener('input',()=>{const el=$('#input');el.style.height='auto';el.style.height=Math.min(el.scrollHeight,180)+'px';$('#send').disabled=busy||!el.value.trim()});
 $('#input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#form').requestSubmit()}});
